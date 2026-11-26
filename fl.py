@@ -5,6 +5,9 @@ Task 2:
 - IID federated learning
 - FedAvg
 - Evaluation of the global model after every round
+
+Task 4:
+- Aggregation strategies: FedAvg (weighted / unweighted), FedProx, FedAvgM, FedMedian
 """
 
 from __future__ import annotations
@@ -18,6 +21,7 @@ from model import (
     MLP,
     evaluate,
     get_weights,
+    set_seed,
     set_weights,
     train,
 )
@@ -55,6 +59,9 @@ class AdultClient(fl.client.NumPyClient):
 
         set_weights(self.model, parameters)
 
+        seed = int(config.get("seed", 0)) + self.cid
+        set_seed(seed)
+
         train(
             self.model,
             self.X_train,
@@ -62,7 +69,8 @@ class AdultClient(fl.client.NumPyClient):
             epochs=config.get("local_epochs", self.local_epochs),
             lr=config.get("lr", self.lr),
             batch_size=config.get("batch_size", self.batch_size),
-            seed=int(self.cid),
+            proximal_mu=float(config.get("proximal_mu", 0.0)),  # set by FedProx
+            seed=seed,
         )
 
         return (
@@ -138,6 +146,28 @@ def make_evaluate_fn(
 
 
 # -----------------------------------------------------------
+# Aggregation strategies (Task 4)
+# -----------------------------------------------------------
+
+class FedAvgUnweighted(fl.server.strategy.FedAvg):
+    """FedAvg with a plain mean: every client counts equally, regardless of its data size."""
+
+    def aggregate_fit(self, server_round, results, failures):
+        for _, fit_res in results:
+            fit_res.num_examples = 1
+        return super().aggregate_fit(server_round, results, failures)
+
+
+STRATEGIES = {
+    "fedavg": fl.server.strategy.FedAvg,
+    "fedavg_unweighted": FedAvgUnweighted,
+    "fedprox": fl.server.strategy.FedProx,      # kwargs: proximal_mu
+    "fedavgm": fl.server.strategy.FedAvgM,      # kwargs: server_learning_rate, server_momentum
+    "fedmedian": fl.server.strategy.FedMedian,
+}
+
+
+# -----------------------------------------------------------
 # Simulation
 # -----------------------------------------------------------
 
@@ -151,7 +181,15 @@ def run_fedavg(
     local_epochs: int = 1,
     lr: float = 1e-3,
     batch_size: int = 64,
+    strategy: str = "fedavg",
+    strategy_kwargs: dict | None = None,
+    seed: int | None = None,
 ):
+    """Runs one FL simulation and returns the per-round metrics on (X_test, y_test).
+
+    strategy: key of STRATEGIES, strategy_kwargs are passed to the Flower strategy.
+    seed: fixes the initial global model and the client shuffling (None = random init).
+    """
 
     n_clients = len(partitions)
 
@@ -175,18 +213,28 @@ def run_fedavg(
             batch_size=batch_size,
         ).to_client()
 
-    strategy = fl.server.strategy.FedAvg(
+    # The server sets the initial global model (FedAvgM needs it for its momentum update)
+    if seed is not None:
+        set_seed(seed)
+    initial_parameters = fl.common.ndarrays_to_parameters(
+        get_weights(MLP(in_dim=X_train.shape[1]))
+    )
+
+    strategy = STRATEGIES[strategy](
         fraction_fit=1.0,
         fraction_evaluate=1.0,
         min_fit_clients=n_clients,
         min_evaluate_clients=n_clients,
         min_available_clients=n_clients,
         evaluate_fn=evaluate_fn,
+        initial_parameters=initial_parameters,
         on_fit_config_fn=lambda rnd: {
             "lr": lr,
             "local_epochs": local_epochs,
             "batch_size": batch_size,
+            "seed": 1000 * (seed or 0) + rnd,  # different shuffling per run and round
         },
+        **(strategy_kwargs or {}),
     )
 
     backend_config = {
