@@ -1,0 +1,388 @@
+{
+  "config": {
+    "rounds": 30,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "epochs": [
+      1,
+      5
+    ],
+    "n_clients": 10
+  },
+  "results": [
+    {
+      "Partition": "IID (Task 2)",
+      "Lokal Acc": 0.8444751550887538,
+      "Lokal F1": 0.6460099871333533,
+      "FL E1 Acc": 0.8511147963884282,
+      "FL E1 F1": 0.6619246861924686,
+      "FL E1 BalAcc": 0.7702634981153167,
+      "FL E5 Acc": 0.8498454230903097,
+      "FL E5 F1": 0.6562866128633217,
+      "FL E5 BalAcc": 0.7659304619068559,
+      "FL E1 Acc std": NaN,
+      "FL E5 Acc std": NaN
+    },
+    {
+      "Partition": "Dirichlet \u03b1=1.0",
+      "Lokal Acc": 0.7784882173494666,
+      "Lokal F1": 0.47083875808006465,
+      "FL E1 Acc": 0.8291873963515753,
+      "FL E1 F1": 0.48432223926042434,
+      "FL E1 BalAcc": 0.6661127410114499,
+      "FL E5 Acc": 0.8303544008353296,
+      "FL E5 F1": 0.5202745223232897,
+      "FL E5 BalAcc": 0.6813039558172597,
+      "FL E1 Acc std": 0.01438159066862663,
+      "FL E5 Acc std": 0.01012849278875376
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.5",
+      "Lokal Acc": 0.7850193477059147,
+      "Lokal F1": 0.518506271942421,
+      "FL E1 Acc": 0.8487603136580472,
+      "FL E1 F1": 0.6185562381567317,
+      "FL E1 BalAcc": 0.735796908354018,
+      "FL E5 Acc": 0.846610568556395,
+      "FL E5 F1": 0.6160944413209162,
+      "FL E5 BalAcc": 0.7349882310531665,
+      "FL E1 Acc std": 0.002207371696569579,
+      "FL E5 Acc std": 0.0010713081057225043
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.1",
+      "Lokal Acc": 0.5085293696128412,
+      "Lokal F1": 0.24445114555184735,
+      "FL E1 Acc": 0.7686260057736011,
+      "FL E1 F1": 0.04070380280548123,
+      "FL E1 BalAcc": 0.5106894593435527,
+      "FL E5 Acc": 0.7720451241733718,
+      "FL E5 F1": 0.07251611143967009,
+      "FL E5 BalAcc": 0.5191536290321737,
+      "FL E1 Acc std": 0.0068621627312496075,
+      "FL E5 Acc std": 0.009727903269137852
+    },
+    {
+      "Partition": "Alter",
+      "Lokal Acc": 0.8215629670577155,
+      "Lokal F1": 0.5349759864987411,
+      "FL E1 Acc": 0.8472657289683271,
+      "FL E1 F1": 0.633895456927732,
+      "FL E1 BalAcc": 0.7479885837974733,
+      "FL E5 Acc": 0.8475523616485474,
+      "FL E5 F1": 0.6271072874096392,
+      "FL E5 BalAcc": 0.7423993429379315,
+      "FL E1 Acc std": 0.00017612196767280037,
+      "FL E5 Acc std": 0.0014465550218173014
+    }
+  ],
+  "clients": [
+    {
+      "n_clients": 2,
+      "FL non-IID Acc": 0.8374178490264725,
+      "FL non-IID F1": 0.5366707509189568,
+      "FL IID Acc (Task 2)": 0.8538787543762668,
+      "Lokal non-IID Acc": 0.671150420735827,
+      "Lokal non-IID F1": 0.3838254880457769
+    },
+    {
+      "n_clients": 5,
+      "FL non-IID Acc": 0.8014249738959524,
+      "FL non-IID F1": 0.29147490685952226,
+      "FL IID Acc (Task 2)": 0.853510226644555,
+      "Lokal non-IID Acc": 0.7984890362999815,
+      "Lokal non-IID F1": 0.5158738220483289
+    },
+    {
+      "n_clients": 10,
+      "FL non-IID Acc": 0.8488422087095387,
+      "FL non-IID F1": 0.614202853111773,
+      "FL IID Acc (Task 2)": 0.8511147963884282,
+      "Lokal non-IID Acc": 0.8140040538050488,
+      "Lokal non-IID F1": 0.47034588921413406
+    },
+    {
+      "n_clients": 20,
+      "FL non-IID Acc": 0.8430686075793871,
+      "FL non-IID F1": 0.580666338421139,
+      "FL IID Acc (Task 2)": 0.8495792641729624,
+      "Lokal non-IID Acc": 0.6987285793255944,
+      "Lokal non-IID F1": 0.43710844279242156
+    }
+  ],
+  "per_client": [
+    {
+      "Partition": "Dirichlet \u03b1=0.5",
+      "client": 0,
+      "n": 1558,
+      "pos_rate": 0.044287548138639284,
+      "lokal": 0.944206008583691,
+      "global": 0.927038626609442,
+      "global \u2212 lokal": -0.01716738197424894
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.5",
+      "client": 1,
+      "n": 2613,
+      "pos_rate": 0.4439341752774589,
+      "lokal": 0.8337595907928389,
+      "global": 0.7544757033248082,
+      "global \u2212 lokal": -0.07928388746803072
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.5",
+      "client": 2,
+      "n": 3060,
+      "pos_rate": 0.023529411764705882,
+      "lokal": 0.9738562091503268,
+      "global": 0.9455337690631809,
+      "global \u2212 lokal": -0.028322440087145906
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.5",
+      "client": 3,
+      "n": 630,
+      "pos_rate": 0.1873015873015873,
+      "lokal": 0.8297872340425532,
+      "global": 0.851063829787234,
+      "global \u2212 lokal": 0.021276595744680882
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.5",
+      "client": 4,
+      "n": 11456,
+      "pos_rate": 0.3639141061452514,
+      "lokal": 0.8288707799767171,
+      "global": 0.7776484284051223,
+      "global \u2212 lokal": -0.051222351571594826
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.5",
+      "client": 5,
+      "n": 1206,
+      "pos_rate": 0.22470978441127695,
+      "lokal": 0.8388888888888889,
+      "global": 0.8166666666666667,
+      "global \u2212 lokal": -0.022222222222222254
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.5",
+      "client": 6,
+      "n": 1399,
+      "pos_rate": 0.2008577555396712,
+      "lokal": 0.84688995215311,
+      "global": 0.8564593301435407,
+      "global \u2212 lokal": 0.009569377990430672
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.5",
+      "client": 7,
+      "n": 3578,
+      "pos_rate": 0.006707657909446618,
+      "lokal": 0.9925373134328358,
+      "global": 0.9440298507462687,
+      "global \u2212 lokal": -0.04850746268656714
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.5",
+      "client": 8,
+      "n": 345,
+      "pos_rate": 0.5014492753623189,
+      "lokal": 0.8431372549019608,
+      "global": 0.7843137254901961,
+      "global \u2212 lokal": -0.05882352941176472
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.5",
+      "client": 9,
+      "n": 1831,
+      "pos_rate": 0.1791370835608957,
+      "lokal": 0.864963503649635,
+      "global": 0.9014598540145985,
+      "global \u2212 lokal": 0.03649635036496346
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.1",
+      "client": 0,
+      "n": 1600,
+      "pos_rate": 1.0,
+      "lokal": 1.0,
+      "global": 0.0,
+      "global \u2212 lokal": -1.0
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.1",
+      "client": 1,
+      "n": 4046,
+      "pos_rate": 0.0,
+      "lokal": 1.0,
+      "global": 1.0,
+      "global \u2212 lokal": 0.0
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.1",
+      "client": 2,
+      "n": 12035,
+      "pos_rate": 0.00016618196925633567,
+      "lokal": 1.0,
+      "global": 1.0,
+      "global \u2212 lokal": 0.0
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.1",
+      "client": 3,
+      "n": 3714,
+      "pos_rate": 1.0,
+      "lokal": 1.0,
+      "global": 0.0,
+      "global \u2212 lokal": -1.0
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.1",
+      "client": 4,
+      "n": 244,
+      "pos_rate": 1.0,
+      "lokal": 1.0,
+      "global": 0.0,
+      "global \u2212 lokal": -1.0
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.1",
+      "client": 5,
+      "n": 1841,
+      "pos_rate": 0.0021727322107550242,
+      "lokal": 0.9927536231884058,
+      "global": 0.9927536231884058,
+      "global \u2212 lokal": 0.0
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.1",
+      "client": 6,
+      "n": 122,
+      "pos_rate": 1.0,
+      "lokal": 1.0,
+      "global": 0.0,
+      "global \u2212 lokal": -1.0
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.1",
+      "client": 7,
+      "n": 2953,
+      "pos_rate": 0.0,
+      "lokal": 1.0,
+      "global": 1.0,
+      "global \u2212 lokal": 0.0
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.1",
+      "client": 8,
+      "n": 69,
+      "pos_rate": 1.0,
+      "lokal": 1.0,
+      "global": 0.0,
+      "global \u2212 lokal": -1.0
+    },
+    {
+      "Partition": "Dirichlet \u03b1=0.1",
+      "client": 9,
+      "n": 1052,
+      "pos_rate": 0.8650190114068441,
+      "lokal": 0.9299363057324841,
+      "global": 0.1337579617834395,
+      "global \u2212 lokal": -0.7961783439490446
+    },
+    {
+      "Partition": "Alter",
+      "client": 0,
+      "n": 3314,
+      "pos_rate": 0.004526252263126132,
+      "lokal": 0.993963782696177,
+      "global": 0.9959758551307847,
+      "global \u2212 lokal": 0.002012072434607659
+    },
+    {
+      "Partition": "Alter",
+      "client": 1,
+      "n": 2790,
+      "pos_rate": 0.05125448028673835,
+      "lokal": 0.9545454545454546,
+      "global": 0.9497607655502392,
+      "global \u2212 lokal": -0.004784688995215336
+    },
+    {
+      "Partition": "Alter",
+      "client": 2,
+      "n": 2869,
+      "pos_rate": 0.1449982572324852,
+      "lokal": 0.8906976744186047,
+      "global": 0.9,
+      "global \u2212 lokal": 0.009302325581395321
+    },
+    {
+      "Partition": "Alter",
+      "client": 3,
+      "n": 2198,
+      "pos_rate": 0.21929026387625114,
+      "lokal": 0.8601823708206687,
+      "global": 0.8693009118541033,
+      "global \u2212 lokal": 0.009118541033434568
+    },
+    {
+      "Partition": "Alter",
+      "client": 4,
+      "n": 2979,
+      "pos_rate": 0.28600201409869086,
+      "lokal": 0.8071748878923767,
+      "global": 0.7892376681614349,
+      "global \u2212 lokal": -0.017937219730941756
+    },
+    {
+      "Partition": "Alter",
+      "client": 5,
+      "n": 2744,
+      "pos_rate": 0.3363702623906705,
+      "lokal": 0.7980535279805353,
+      "global": 0.7883211678832117,
+      "global \u2212 lokal": -0.009732360097323589
+    },
+    {
+      "Partition": "Alter",
+      "client": 6,
+      "n": 2608,
+      "pos_rate": 0.3746165644171779,
+      "lokal": 0.8005115089514067,
+      "global": 0.7851662404092071,
+      "global \u2212 lokal": -0.01534526854219953
+    },
+    {
+      "Partition": "Alter",
+      "client": 7,
+      "n": 2717,
+      "pos_rate": 0.40228192859771805,
+      "lokal": 0.800982800982801,
+      "global": 0.7764127764127764,
+      "global \u2212 lokal": -0.02457002457002455
+    },
+    {
+      "Partition": "Alter",
+      "client": 8,
+      "n": 2918,
+      "pos_rate": 0.37799862919808086,
+      "lokal": 0.7757437070938215,
+      "global": 0.7757437070938215,
+      "global \u2212 lokal": 0.0
+    },
+    {
+      "Partition": "Alter",
+      "client": 9,
+      "n": 2539,
+      "pos_rate": 0.260338716029933,
+      "lokal": 0.8105263157894737,
+      "global": 0.8105263157894737,
+      "global \u2212 lokal": 0.0
+    }
+  ]
+}

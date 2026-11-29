@@ -32,7 +32,7 @@ from flwr.serverapp.strategy import FedAvg, FedAvgM, FedMedian, FedProx
 from flwr.simulation import run_simulation
 
 from data import load_dataset
-from model import MLP, evaluate, set_seed, train
+from model import MLP, evaluate, fit, set_seed, train
 from partition import attribute_partition, dirichlet_partition, iid_partition, quantity_partition
 
 DATA_SEED = 42  # fester Seed für Train/Val-Split (gleich wie in Notebook 01)
@@ -46,10 +46,11 @@ def _data():
 
 @lru_cache(maxsize=32)
 def get_partitions(partition: str, n_clients: int, alpha: float = 0.5,
-                   by: str = "age", seed: int = 42) -> tuple[np.ndarray, ...]:
+                   by: str = "age", part_seed: int = 42) -> tuple[np.ndarray, ...]:
     """Indizes (bezogen auf X_train) je Client. Gleiche Argumente -> gleiche Aufteilung."""
     d = _data()
     y = d["y_train"]
+    seed = part_seed
     if partition == "iid":
         parts = iid_partition(y, n_clients, seed=seed)
     elif partition == "dirichlet":
@@ -69,6 +70,45 @@ def client_split(idx: np.ndarray, client_id: int, seed: int = 42):
     idx = rng.permutation(idx)
     n_val = max(int(0.15 * len(idx)), 1)
     return idx[n_val:], idx[:n_val]
+
+
+# --- Lokale Modelle und Auswertung pro Client (ohne Flower) --------------------------
+def local_models(partition: str, n_clients: int, alpha: float = 0.5, by: str = "age",
+                 part_seed: int = 42, seed: int = 42, path=None, **fit_kw) -> pd.DataFrame:
+    """Lokale Baseline: jeder Client trainiert ein eigenes MLP nur auf seinen Daten
+    (gleiche 85/15-Aufteilung wie im FL-Client, Early Stopping auf dem lokalen Val-Anteil).
+    Pro Client: Kennzahlen auf dem gemeinsamen Testset und Accuracy auf dem eigenen Val-Anteil.
+    Mit `path` wird das Ergebnis als CSV zwischengespeichert."""
+    if path is not None and Path(path).exists():
+        return pd.read_csv(path)
+    d = _data()
+    X, y = d["X_train"], d["y_train"]
+    rows = []
+    for cid, idx in enumerate(get_partitions(partition, n_clients, alpha, by, part_seed)):
+        tr, va = client_split(idx, cid, part_seed)
+        m, hist = fit(X[tr], y[tr], X[va], y[va], seed=seed, **fit_kw)
+        rows.append({"client": cid, "n": len(idx), "pos_rate": float(y[idx].mean()),
+                     "epochs": len(hist),
+                     **{f"test_{k}": v for k, v in evaluate(m, d["X_test"], d["y_test"]).items()},
+                     "own_val_accuracy": evaluate(m, X[va], y[va])["accuracy"]})
+    df = pd.DataFrame(rows)
+    if path is not None:
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(path, index=False)
+    return df
+
+
+def per_client_eval(model: torch.nn.Module, partition: str, n_clients: int, alpha: float = 0.5,
+                    by: str = "age", part_seed: int = 42) -> pd.DataFrame:
+    """Accuracy eines (globalen) Modells auf dem lokalen Val-Anteil jedes Clients."""
+    d = _data()
+    X, y = d["X_train"], d["y_train"]
+    rows = []
+    for cid, idx in enumerate(get_partitions(partition, n_clients, alpha, by, part_seed)):
+        _, va = client_split(idx, cid, part_seed)
+        rows.append({"client": cid, "n": len(idx), "pos_rate": float(y[idx].mean()),
+                     "own_val_accuracy": evaluate(model, X[va], y[va])["accuracy"]})
+    return pd.DataFrame(rows)
 
 
 # --- ClientApp ----------------------------------------------------------------------
