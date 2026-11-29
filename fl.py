@@ -137,7 +137,8 @@ def make_client_app(partition: str, n_clients: int, alpha: float, by: str,
                      seed=int(cfg["seed"]) * 100_000 + rnd * 1000 + cid)
         content = RecordDict({
             "arrays": ArrayRecord(model.state_dict()),
-            "metrics": MetricRecord({"train_loss": loss, "num-examples": len(tr_idx)}),
+            # "unit-weight" = 1 erlaubt ungewichtetes Mitteln: strategy_kwargs={"weighted_by_key": "unit-weight"}
+            "metrics": MetricRecord({"train_loss": loss, "num-examples": len(tr_idx), "unit-weight": 1}),
         })
         return Message(content=content, reply_to=msg)
 
@@ -151,6 +152,7 @@ def make_client_app(partition: str, n_clients: int, alpha: float, by: str,
         # bei allen Clients dieselben Schlüssel
         metrics = {k: float(m[k]) for k in ("loss", "accuracy", "balanced_acc", "f1")}
         metrics["num-examples"] = len(va_idx)
+        metrics["unit-weight"] = 1
         return Message(content=RecordDict({"metrics": MetricRecord(metrics)}), reply_to=msg)
 
     return app
@@ -272,7 +274,8 @@ def run_fl(partition: str = "iid", n_clients: int = 10, num_rounds: int = 20,
 
     strategy: "fedavg" | "fedprox" | "fedavgm" | "fedmedian"
     strategy_kwargs: z. B. {"proximal_mu": 0.1} für FedProx,
-                     {"server_momentum": 0.9} für FedAvgM
+                     {"server_momentum": 0.9} für FedAvgM,
+                     {"weighted_by_key": "unit-weight"} für ungewichtetes Mitteln (jeder Client zählt gleich)
     fraction_evaluate > 0: Clients werten das globale Modell zusätzlich lokal aus
     """
     strategy_kwargs = dict(strategy_kwargs or {})
